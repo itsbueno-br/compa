@@ -21,4 +21,4 @@ Para rodar localmente, clone o repositório e abra o `index.html` diretamente no
 
 ---
 
-Feito por **Maxine**
+Feito por **Bueno**
