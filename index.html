@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMPA|Dashboard</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sidebar-bg':  '#0f1623',
+            'sidebar-text':'#8b95a8',
+            'sidebar-active-bg': '#1e2a3a',
+            'card-bg':     '#ffffff',
+            'main-bg':     '#eef0f4',
+            'accent-green':'#22c55e',
+            'accent-red':  '#ef4444',
+            'accent-blue': '#3b82f6',
+            'text-primary':'#1a2233',
+            'text-muted':  '#6b7280',
+            'bar-dark':    '#1e3a5f',
+            'bar-light':   '#93c5fd',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="font-sans bg-main-bg text-text-primary">
+
+  <!-- ===================== LAYOUT ===================== -->
+  <div class="layout-wrapper">
+
+    <!-- ===================== SIDEBAR (desktop) ===================== -->
+    <aside class="sidebar" aria-label="Menu principal">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">COMPA</span>
+        <span class="sidebar-tagline">GESTÃO FINANCEIRA</span>
+      </div>
+
+      <hr class="sidebar-divider" />
+
+      <nav>
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="#" class="sidebar-nav-item sidebar-nav-item--active" aria-current="page">
+              <i class="fa-solid fa-gauge-high sidebar-nav-icon"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-nav-item">
+              <i class="fa-solid fa-credit-card sidebar-nav-icon"></i>
+              <span>Despesas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-nav-item">
+              <i class="fa-solid fa-clock-rotate-left sidebar-nav-icon"></i>
+              <span>Histórico</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-nav-item">
+              <i class="fa-solid fa-chart-bar sidebar-nav-icon"></i>
+              <span>Relatórios</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-nav-item">
+              <i class="fa-solid fa-circle-user sidebar-nav-icon"></i>
+              <span>Perfil</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <!-- /SIDEBAR -->
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="main-content" id="main">
+
+      <!-- Page header -->
+      <header class="page-header">
+        <div>
+          <p class="page-greeting">Olá, Usuário!</p>
+          <h1 class="page-title">Visão Geral</h1>
+          <p class="page-subtitle">04/2025 – Resumo Financeiro</p>
+        </div>
+        <div class="page-user">
+          <p class="page-user-name">NOME S.</p>
+          <p class="page-user-type">Tipo de Conta</p>
+        </div>
+      </header>
+
+      <!-- ====== KPI CARDS ====== -->
+      <section aria-label="Resumo financeiro" class="kpi-grid">
+
+        <!-- Saldo Atual -->
+        <div class="kpi-card">
+          <p class="kpi-label">SALDO ATUAL</p>
+          <p class="kpi-value">R$8.420,00</p>
+          <p class="kpi-trend kpi-trend--up">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            +5,2 este mês
+          </p>
+        </div>
+
+        <!-- Total Despesas -->
+        <div class="kpi-card">
+          <p class="kpi-label">TOTAL DESPESAS</p>
+          <p class="kpi-value">R$3.150,00</p>
+          <p class="kpi-trend kpi-trend--up">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            +12% vs mês passado
+          </p>
+        </div>
+
+        <!-- Total Receitas -->
+        <div class="kpi-card">
+          <p class="kpi-label">TOTAL RECEITAS</p>
+          <p class="kpi-value">R$11.570,00</p>
+          <p class="kpi-trend kpi-trend--up">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            +3,1 vs mês anterior
+          </p>
+        </div>
+
+      </section>
+      <!-- /CARDS -->
+
+      <!-- ====== BOTTOM SECTION: Chart + Last Expenses ====== -->
+      <section aria-label="Gráficos e últimas despesas" class="bottom-grid">
+
+        <!-- Chart card -->
+        <div class="chart-card">
+          <h2 class="section-title">Despesas por Mês</h2>
+
+          <div class="bar-chart" role="img" aria-label="Gráfico de barras de despesas por mês">
+            <!-- JAN -->
+            <div class="bar-col">
+              <span class="bar-pct">0,34%</span>
+              <div class="bar bar--dark h-[28px]"></div>
+              <span class="bar-month">JAN</span>
+            </div>
+            <!-- FEV -->
+            <div class="bar-col">
+              <span class="bar-pct">1,01%</span>
+              <div class="bar bar--dark h-[58px]"></div>
+              <span class="bar-month">FEV</span>
+            </div>
+            <!-- MAR -->
+            <div class="bar-col">
+              <span class="bar-pct">1,62%</span>
+              <div class="bar bar--dark h-[88px]"></div>
+              <span class="bar-month">MAR</span>
+            </div>
+            <!-- ABR -->
+            <div class="bar-col">
+              <span class="bar-pct">1,06%</span>
+              <div class="bar bar--dark h-[62px]"></div>
+              <span class="bar-month">ABR</span>
+            </div>
+            <!-- MAI -->
+            <div class="bar-col">
+              <span class="bar-pct">2,47%</span>
+              <div class="bar bar--dark h-[110px]"></div>
+              <span class="bar-month">MAI</span>
+            </div>
+            <!-- JUN -->
+            <div class="bar-col">
+              <span class="bar-pct">0,67%</span>
+              <div class="bar bar--dark h-[40px]"></div>
+              <span class="bar-month">JUN</span>
+            </div>
+            <!-- JUL -->
+            <div class="bar-col">
+              <span class="bar-pct">-0,19%</span>
+              <div class="bar bar--light h-[20px]"></div>
+              <span class="bar-month">JUL</span>
+            </div>
+            <!-- AGO -->
+            <div class="bar-col">
+              <span class="bar-pct">-0,8%</span>
+              <div class="bar bar--light h-[32px]"></div>
+              <span class="bar-month">AGO</span>
+            </div>
+            <!-- SET -->
+            <div class="bar-col">
+              <span class="bar-pct">0,09%</span>
+              <div class="bar bar--dark h-[18px]"></div>
+              <span class="bar-month">SET</span>
+            </div>
+            <!-- OUT -->
+            <div class="bar-col">
+              <span class="bar-pct">0,41%</span>
+              <div class="bar bar--dark h-[30px]"></div>
+              <span class="bar-month">OUT</span>
+            </div>
+            <!-- NOV -->
+            <div class="bar-col">
+              <span class="bar-pct">0,41%</span>
+              <div class="bar bar--dark h-[30px]"></div>
+              <span class="bar-month">NOV</span>
+            </div>
+            <!-- DEZ -->
+            <div class="bar-col">
+              <span class="bar-pct">0,43%</span>
+              <div class="bar bar--dark h-[30px]"></div>
+              <span class="bar-month">DEZ</span>
+            </div>
+          </div>
+        </div>
+        <!-- /Chart card -->
+
+        <!-- Last Expenses card -->
+        <div class="expenses-card">
+          <h2 class="section-title">Últimas Despesas</h2>
+
+          <ul class="expense-list">
+            <li class="expense-item">
+              <div class="expense-info">
+                <p class="expense-name">Supermercado</p>
+                <p class="expense-meta">Alimentação – 23/04</p>
+              </div>
+              <p class="expense-amount expense-amount--negative">–R$320,00</p>
+            </li>
+            <li class="expense-item">
+              <div class="expense-info">
+                <p class="expense-name">Aluguel</p>
+                <p class="expense-meta">Moradia – 20/04</p>
+              </div>
+              <p class="expense-amount expense-amount--negative">–R$1.200,00</p>
+            </li>
+            <li class="expense-item">
+              <div class="expense-info">
+                <p class="expense-name">Combustível</p>
+                <p class="expense-meta">Transporte – 19/04</p>
+              </div>
+              <p class="expense-amount expense-amount--negative">–R$150,00</p>
+            </li>
+            <li class="expense-item">
+              <div class="expense-info">
+                <p class="expense-name">Variados</p>
+                <p class="expense-meta">Outros – 15/04</p>
+              </div>
+              <p class="expense-amount expense-amount--negative">–R$50,00</p>
+            </li>
+          </ul>
+        </div>
+        <!-- /Last Expenses card -->
+
+      </section>
+
+    </main>
+    <!-- /MAIN -->
+
+  </div>
+  <!-- /LAYOUT -->
+
+  <!-- ===================== BOTTOM NAV (mobile only) ===================== -->
+  <nav class="bottom-nav" aria-label="Menu de navegação mobile">
+    <a href="#" class="bottom-nav-item bottom-nav-item--active" aria-current="page">
+      <i class="fa-solid fa-gauge-high"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i class="fa-solid fa-credit-card"></i>
+      <span>Despesas</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i class="fa-solid fa-chart-bar"></i>
+      <span>Relatórios</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i class="fa-solid fa-circle-user"></i>
+      <span>Perfil</span>
+    </a>
+  </nav>
+  <!-- /BOTTOM NAV -->
+
+</body>
+</html>

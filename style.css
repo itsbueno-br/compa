@@ -1,0 +1,457 @@
+/* ================================================================
+   COMPA – Gestão Financeira | style.css
+   Mobile-first, sidebar em desktop, bottom-nav em mobile.
+================================================================ */
+
+/* ── CUSTOM PROPERTIES ─────────────────────────────────────── */
+:root {
+  --sidebar-bg:         #0f1623;
+  --sidebar-text:       #8b95a8;
+  --sidebar-active-bg:  #1e2a3a;
+  --sidebar-active-text:#ffffff;
+  --sidebar-width:      220px;
+
+  --main-bg:            #eef0f4;
+  --card-bg:            #ffffff;
+
+  --text-primary:       #1a2233;
+  --text-muted:         #6b7280;
+  --text-label:         #9ca3af;
+
+  --accent-green:       #22c55e;
+  --accent-red:         #ef4444;
+  --accent-blue:        #3b82f6;
+
+  --bar-dark:           #1e3a5f;
+  --bar-light:          #93c5fd;
+
+  --bottom-nav-height:  64px;
+  --radius-card:        12px;
+}
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--main-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  /* Space for mobile bottom nav */
+  padding-bottom: var(--bottom-nav-height);
+}
+
+/* ── LAYOUT ─────────────────────────────────────────── */
+/*
+  Mobile: single column, sidebar hidden.
+  Desktop (≥1024px): two-column flex, sidebar visible.
+*/
+.layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ────────────────────────────────────────────────── */
+.sidebar {
+  display: none; /* hidden on mobile */
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background-color: var(--sidebar-bg);
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 28px 0 24px;
+}
+
+.sidebar-header {
+  padding: 0 24px 0;
+  margin-bottom: 20px;
+}
+
+.sidebar-logo {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.sidebar-tagline {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--sidebar-text);
+  margin-top: 2px;
+}
+
+.sidebar-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  margin: 0 0 16px;
+}
+
+.sidebar-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.sidebar-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.sidebar-nav-item--active {
+  background-color: var(--sidebar-active-bg);
+  color: var(--sidebar-active-text);
+}
+
+.sidebar-nav-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ── MAIN ───────────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  min-width: 0; /* prevents overflow in flex child */
+  padding: 28px 20px 32px;
+  background-color: var(--main-bg);
+}
+
+/* ── PAGE HEADER ────────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-greeting {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.page-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.page-user {
+  text-align: right;
+}
+
+.page-user-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-user-type {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ── KPI CARDS GRID ─────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 22px 24px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.kpi-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-label);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.kpi-trend {
+  font-size: 0.77rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kpi-trend--up {
+  color: var(--accent-green);
+}
+
+.kpi-trend--down {
+  color: var(--accent-red);
+}
+
+/* ── BOTTOM SECTION GRID ────────────────────────────────────── */
+/*
+  Mobile: stacked.
+  Desktop: two columns (chart 55% / expenses 45%).
+*/
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* ── CARD BASE ──────────────────────────────────────────────── */
+.chart-card,
+.expenses-card {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 22px 24px 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+/* ── BAR CHART ──────────────────────────────────────────────── */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  height: 148px; 
+  padding-bottom: 4px;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bar-pct {
+  font-size: 0.48rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.bar {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 3px 3px 0 0;
+  min-height: 6px;
+}
+
+.bar--dark {
+  background-color: var(--bar-dark);
+}
+
+.bar--light {
+  background-color: var(--bar-light);
+}
+
+.bar-month {
+  font-size: 0.52rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── EXPENSE LIST ───────────────────────────────────────────── */
+.expense-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+.expense-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.expense-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.expense-amount {
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: 16px;
+}
+
+.expense-amount--negative {
+  color: var(--accent-red);
+}
+
+.expense-amount--positive {
+  color: var(--accent-green);
+}
+
+/* ── BOTTOM NAV (mobile only) ───────────────────────────────── */
+.bottom-nav {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background-color: var(--sidebar-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  z-index: 100;
+  justify-content: space-around;
+  align-items: stretch;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: color 0.15s;
+}
+
+.bottom-nav-item i {
+  font-size: 1.1rem;
+}
+
+.bottom-nav-item--active {
+  color: #ffffff;
+}
+
+.bottom-nav-item:hover {
+  color: #ffffff;
+}
+
+/* ================================================================
+   BREAKPOINTS
+================================================================ */
+
+/* ── MEDIUM (≥768px): 2-col bottom grid ──────────────────────── */
+@media (min-width: 768px) {
+  .main-content {
+    padding: 32px 28px 40px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 55% 1fr;
+  }
+
+  .kpi-value {
+    font-size: 1.85rem;
+  }
+}
+
+/* ── LARGE (≥1024px): show sidebar, hide bottom-nav ─────────── */
+@media (min-width: 1024px) {
+  body {
+    padding-bottom: 0; /* remove mobile spacing */
+  }
+
+  /* Show the sidebar */
+  .sidebar {
+    display: block;
+  }
+
+  /* Hide bottom nav */
+  .bottom-nav {
+    display: none;
+  }
+
+  .main-content {
+    padding: 36px 36px 48px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+}
+
+/* ── EXTRA LARGE (≥1280px): wider padding ────────────────────── */
+@media (min-width: 1280px) {
+  .main-content {
+    padding: 40px 48px 56px;
+  }
+}
